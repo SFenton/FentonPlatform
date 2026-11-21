@@ -15,7 +15,7 @@ The foundation's API, module map, seams and native-home mapping are in
   CPU, bounded run-loop active/idle samples, counters, resident-memory
   snapshots where the platform exposes them, and JSON export.
 - **FentonUIKit** — the page base (`FentonPageViewController`, `FentonPageHost`),
-  columns, stack navigation, window signals, the root and scene delegates, and
+  Miller columns, cover splits, stack navigation, window signals, the root and scene delegates, and
   adaptive sheets and flyouts. The earlier `FentonPageContainerViewController`,
   ``FentonContentContainmentView``, `FentonPaneContainerViewController` and
   `FentonViewControllerHost` still compile until the follow-ups in the

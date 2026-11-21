@@ -145,7 +145,7 @@ show(FoundationDetailPage(item: item, environment: environment), sender: self)
 |---|---|
 | Today | A SwiftUI app with no UIKit foundation; its UIKit sits in six files. Adopting this means writing UIKit pages for the surfaces it chooses. |
 | Share first | The pure types in `FentonAppleCore`: hinge state and presence, orientation policy, the 360 pt split rule, the accessibility focus chooser. Festival's two copies can be deleted once it adopts them. Core imports no UIKit, so Festival's macOS app can use it. |
-| Columns | Miller columns, root always visible. Festival's "list first, 50/50 on selection, profile covers the list" is a **cover** split and is not built. Ask before adding a seam. |
+| Columns | Miller columns keep the root visible initially and roll deeper pages into the leading column. Festival uses `FentonCoverSplitViewController` instead: both pane controllers keep their identity, and the trailing pane can cover the leading pane while hiding it from touch and accessibility. Festival supplies the cover state, safe-span/hinge widths, divider contrast, and transition. |
 | SDK | Festival already uses plain `#available(iOS 27.1, *)`, so it matches the SDK requirement. |
 | Stack motion, flyout, content swap | S+H design decisions with web-parity timings; Festival has its own SwiftUI drawer. Use only if wanted. |
 
@@ -173,5 +173,4 @@ show(FoundationDetailPage(item: item, environment: environment), sender: self)
 |---|---|
 | Remove `FentonPageContainerViewController`, `FentonContentContainmentView`, `FentonPaneContainerViewController` and `FentonViewControllerHost`, and move `HarnessRootViewController` to the new page base. Only once the owner retires the `--baseline-containment` benchmark arm, which compares against them. The owner's harness and telemetry work has landed on `main` and is merged here; the README now links this page. | Owner decision, then a cleanup lane |
 | Rename `TelemetrySample` and `TelemetrySnapshot` to the `Fenton` prefix. | Cleanup lane |
-| Festival's "cover" split. | Only when Festival asks |
 | Duo pose evidence for columns, sheets and the flyout. | Verifier, with the pose tool |
